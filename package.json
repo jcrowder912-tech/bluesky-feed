@@ -1,0 +1,18 @@
+{
+  "scripts": {
+    "fastmail:check": "node fastmail-inbox-check.js 5",
+    "fastmail:trash:carsandbids": "node fastmail-jmap/fastmail-trash-carsandbids.js",
+    "samwell:check": "node samwell.js check",
+    "samwell:dm": "node samwell.js dm",
+    "samwell:dm-check": "node samwell.js dm-check",
+    "samwell:dms": "node samwell.js dms",
+    "samwell:listen": "node samwell.js listen",
+    "samwell:edge": "powershell -NoProfile -ExecutionPolicy Bypass -File ./start-samwell-edge.ps1"
+  },
+  "dependencies": {
+    "@atproto/api": "^0.19.4",
+    "dotenv": "^17.3.1",
+    "node-fetch": "^3.3.2",
+    "twitter-api-v2": "^1.29.0"
+  }
+}
