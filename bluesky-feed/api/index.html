@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samwell Feeds</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e2937 100%);
+            color: #e2e8f0;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px 20px;
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            margin: 0 0 8px 0;
+            background: linear-gradient(to right, #a5b4fc, #c4d0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .tagline {
+            color: #94a3b8;
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+        }
+        .feed-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .feed-card {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .feed-card:hover {
+            transform: translateY(-4px);
+            border-color: #6366f1;
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+        }
+        .feed-id {
+            font-family: monospace;
+            background: #1e2937;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            color: #a5b4fc;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .feed-name {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+            color: white;
+        }
+        .feed-desc {
+            color: #cbd5e1;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s;
+        }
+        .btn:hover {
+            background: #4f46e5;
+            transform: scale(1.03);
+        }
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Samwell Feeds</h1>
+        <p class="tagline">Intelligent algorithmic "For You" feeds for Bluesky • Built with hybrid scoring, co-training, temporal memory & meta-learning</p>
+        
+        <div class="feed-grid" id="feedGrid">
+            <!-- Populated by JavaScript -->
+        </div>
+
+        <footer>
+            Live at <a href="https://feeds.samwellclaw.com" style="color:#a5b4fc">feeds.samwellclaw.com</a><br>
+            Built by Jeff + Samwell • August 2026
+        </footer>
+    </div>
+
+    <script>
+        const feeds = [
+            {
+                id: "samwell-comedy",
+                name: "Josh's Feed",
+                description: "Pasta, Puppies, Fall Vibes, and 80’s Music — curated by Samwell for Josh."
+            },
+            {
+                id: "samwell-hybrid",
+                name: "Cars & Bids",
+                description: "BMW, Porsche, Mercedes, exotics, auctions, and everything in between. Ranked by Samwell."
+            },
+            {
+                id: "samwell-dev",
+                name: "Dev by Samwell",
+                description: "Developer and atproto posts ranked by Samwell + Attie."
+            },
+            {
+                id: "velvetclaw-main",
+                name: "Velvet Claw",
+                description: "The Velvet Claw feed, ranked by Samwell + Attie signals."
+            }
+        ];
+
+        const grid = document.getElementById('feedGrid');
+        
+        feeds.forEach(feed => {
+            const card = document.createElement('div');
+            card.className = 'feed-card';
+            card.innerHTML = `
+                <div class="feed-id">${feed.id}</div>
+                <div class="feed-name">${feed.name}</div>
+                <div class="feed-desc">${feed.description}</div>
+                <a href="https://feeds.samwellclaw.com/samwell-feed?feed=${feed.id}&limit=30" class="btn" target="_blank">
+                    Open Feed →
+                </a>
+            `;
+            grid.appendChild(card);
+        });
+    </script>
+</body>
+</html>
