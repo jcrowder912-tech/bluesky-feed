@@ -1,0 +1,19 @@
+node_modules/
+logs/
+*.log
+credentials/
+*.jsonl
+.DS_Store
+.env
+dist/
+build/
+
+# Credentials
+bluesky-creds.json
+bluesky.json
+linkedin.json
+fastmail.json
+
+# Large generated files
+package-lock.json
+yarn.lock
